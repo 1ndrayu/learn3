@@ -1,0 +1,423 @@
+:root {
+  --bg: #fdfdfd;
+  --surface: #ffffff;
+  --surface-hover: #fafafa;
+  --text: #1a1a1a;
+  --text-muted: #94a3b8;
+  --accent: #000000;
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.03), 0 2px 4px -2px rgb(0 0 0 / 0.03);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.02), 0 4px 6px -4px rgb(0 0 0 / 0.02);
+  
+  --radius-xl: 32px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  
+  --spacing-unit: 6px;
+  --spacing-1: 6px;
+  --spacing-2: 12px;
+  --spacing-3: 18px;
+  --spacing-4: 24px;
+  --spacing-6: 36px;
+  --spacing-8: 48px;
+  --spacing-12: 64px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  height: 100vh;
+  overflow: hidden; /* Enforce no-scroll */
+}
+
+.main-container {
+  max-width: 1100px;
+  height: 100vh;
+  margin: 0 auto;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Typography & Labels */
+.title-xl {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.title-lg {
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.title-md {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.title-sm {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.meta-label {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+/* Header Sections */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-6);
+}
+
+.header-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-controls {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+/* Date Page Specifics */
+.date-header-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  margin-bottom: 40px;
+}
+
+.header-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+/* Content Groups */
+.group-gap {
+  margin-top: var(--spacing-4);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Allow inner content to scroll if needed, though goal is no-scroll */
+}
+
+.island-section {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-4);
+  box-shadow: var(--shadow-md);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(0,0,0,0.02);
+}
+
+.island-section.compact {
+  padding: var(--spacing-1);
+}
+
+.input-island {
+  padding: 32px;
+  background-color: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+}
+
+/* Lists & Items */
+.content-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: 0 var(--spacing-2);
+  overflow: hidden;
+  margin-bottom: var(--spacing-4);
+}
+
+.divider-line {
+  height: 1px;
+  background-color: #f1f5f9;
+  flex: 1;
+}
+
+.item-list {
+  display: grid;
+  gap: var(--spacing-2);
+  overflow-y: auto;
+  padding-bottom: 20px;
+  scrollbar-width: none; /* Hide scrollbar for extreme minimalism */
+}
+
+.item-list::-webkit-scrollbar {
+  display: none;
+}
+
+.interactive-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.item-main {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.task-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: all 0.3s;
+}
+
+.task-title.completed {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.note-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-3);
+}
+
+.note-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  background-color: #f8fafc;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.note-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: var(--spacing-1);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #475569;
+  resize: none;
+  min-height: 200px;
+  outline: none;
+}
+
+/* Utility Overrides for layout */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.gap-6 { gap: 24px; }
+.w-full { width: 100%; }
+.m-auto { margin: auto; }
+
+/* Calendar internals */
+.calendar-header-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  margin-bottom: var(--spacing-2);
+  padding: 0 var(--spacing-4);
+}
+
+.day-label {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  flex: 1; /* Take remaining space */
+}
+
+.calendar-day {
+  background-color: var(--surface);
+  /* aspect-ratio: 1 removed to fit height */
+  min-height: 80px; 
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid transparent;
+}
+
+.calendar-day:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-lg);
+  background-color: var(--surface-hover);
+  border-color: rgba(0,0,0,0.05);
+}
+
+.calendar-day.today {
+  border: 2px solid var(--text);
+}
+
+.calendar-day.other-month {
+  background-color: transparent;
+  box-shadow: none;
+  opacity: 0.1;
+  cursor: default;
+}
+
+.day-number {
+  font-size: 1rem;
+  font-weight: 900;
+  opacity: 0.9;
+  margin-bottom: auto;
+}
+
+.indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.indicator-dot.active-task {
+  background-color: var(--accent);
+}
+
+.indicator-dot.has-note {
+  border: 1.5px solid var(--accent);
+  opacity: 0.3;
+}
+
+.toggle-switch {
+  display: flex;
+  background: #f1f5f9;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  gap: 6px;
+  width: fit-content;
+}
+
+.toggle-btn {
+  padding: 8px 32px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  background: transparent;
+  color: #64748b;
+}
+
+.toggle-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+input.main-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #f1f5f9;
+  color: var(--text);
+  border-radius: 0;
+  padding: 16px 0;
+  font-size: 20px;
+  font-weight: 700;
+  transition: border-color 0.3s;
+}
+
+input.main-input:focus {
+  outline: none;
+  border-color: var(--text);
+}
+
+.btn-add {
+  background: var(--text);
+  color: #fff;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  flex-shrink: 0;
+}
+
+.btn-add:hover {
+  transform: scale(1.1) rotate(90deg);
+  background: #000;
+}
+
+.btn-ghost {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: var(--surface-hover);
+  border-color: #f1f5f9;
+}
+
+.btn-delete {
+  color: #ef4444;
+  background-color: #fef2f2;
+  border-color: #fee2e2;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.island-section:hover .btn-delete {
+  opacity: 1;
+}
+
+.btn-back { margin-bottom: 8px; }
